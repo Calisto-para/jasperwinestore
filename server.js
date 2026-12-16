@@ -1,72 +1,63 @@
 /*
-
-  Chika Menus — Authentic Nigerian Food
-  Node.js Web Server for Render / Heroku / localhost
-
-  Serves the static HTML site and handles contact form submissions.
-
+  Jasper's Wine Store - static file server (no dependencies).
+  Serves the site files as they are. Used by Render and `npm start`.
+  You can also open index.html directly from your computer.
 */
 
-const express = require('express');
-const path = require('path');
-const nodemailer = require('nodemailer');
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
 
-const app = express();
 const PORT = process.env.PORT || 3000;
+const ROOT = __dirname;
 
-// Parse URL-encoded bodies (as sent by HTML forms)
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+const TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8"
+};
 
-// Serve all static files from the project root
-app.use(express.static(path.join(__dirname)));
-
-// ---------- CONTACT FORM ----------
-// Sends the submitted message via email using the SMTP settings from
-// environment variables (set these in Render dashboard -> Environment).
-// If SMTP is not configured, we log the message and still return success.
-app.post('/send-message', async (req, res) => {
-  const { name, email, subject, message } = req.body;
-
-  if (!name || !email || !message) {
-    return res.status(400).json({ success: false, error: 'Please fill in all required fields.' });
+const server = http.createServer((req, res) => {
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  } catch (e) {
+    res.writeHead(400, { "Content-Type": "text/plain" });
+    return res.end("Bad request");
   }
 
-  const mailOptions = {
-    from: `"${name}" <${email}>`,
-    to: process.env.CONTACT_EMAIL || 'khaitawng2014@gmail.com',
-    subject: subject || `New message from ${name} (Chika Menus website)`,
-    text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    replyTo: email
-  };
+  if (urlPath === "/") urlPath = "/index.html";
+  const filePath = path.normalize(path.join(ROOT, urlPath));
 
-  // If SMTP credentials are provided, actually send the email.
-  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT) || 587,
-        secure: Number(process.env.SMTP_PORT) === 465,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS
-        }
-      });
-      await transporter.sendMail(mailOptions);
-      return res.json({ success: true });
-    } catch (err) {
-      console.error('Email send failed:', err.message);
-      return res.status(500).json({ success: false, error: 'Could not send email. Please try again later.' });
+  // Never serve files outside the site folder.
+  if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
+    res.writeHead(403, { "Content-Type": "text/plain" });
+    return res.end("Forbidden");
+  }
+
+  fs.stat(filePath, (err, stat) => {
+    if (err || !stat.isFile()) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end("Page not found");
     }
-  }
-
-  // Fallback: log the message to the console (no SMTP configured).
-  console.log('📧 CONTACT MESSAGE (SMTP not configured):', mailOptions);
-  return res.json({ success: true });
+    const ext = path.extname(filePath).toLowerCase();
+    const isImage = ext === ".jpg" || ext === ".jpeg" || ext === ".png" || ext === ".webp" || ext === ".svg" || ext === ".ico";
+    res.writeHead(200, {
+      "Content-Type": TYPES[ext] || "application/octet-stream",
+      "Cache-Control": isImage ? "public, max-age=86400" : "no-cache"
+    });
+    fs.createReadStream(filePath).pipe(res);
+  });
 });
 
-// ---------- START ----------
-app.listen(PORT, () => {
-  console.log(`✅ Chika Menus server running on http://localhost:${PORT}`);
+server.listen(PORT, () => {
+  console.log("Jasper's Wine Store running on http://localhost:" + PORT);
 });
-

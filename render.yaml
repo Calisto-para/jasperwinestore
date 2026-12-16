@@ -1,30 +1,16 @@
-# Render Blueprint — Chika Menus Web Service
-# Deploy via: https://render.com → New → Blueprint → select this repo
+# Render Blueprint - Jasper's Wine Store (static site served by a small Node file server)
+# Deploy via: https://render.com -> New -> Blueprint -> select this repo
 
 services:
   - type: web
-    name: chika-menus
+    name: jaspers-wine-store
     runtime: node
-    repo: https://github.com/Calistopara-obapluto-Bandit/chikamenus.git
+    repo: https://github.com/Calisto-para/jasperwinestore.git
     plan: free
-    buildCommand: npm install
+    buildCommand: echo "No build step needed"
     startCommand: npm start
     healthCheckPath: /
     autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production
-      # NOTE: Render automatically sets the PORT variable for web services.
-      # The server uses process.env.PORT, so do NOT override it here.
-      # Optional: configure to enable real email delivery from the contact form
-      - key: CONTACT_EMAIL
-        value: khaitawng2014@gmail.com
-      # - key: SMTP_HOST
-      #   sync: false
-      # - key: SMTP_PORT
-      #   sync: false
-      # - key: SMTP_USER
-      #   sync: false
-      # - key: SMTP_PASS
-      #   sync: false
-
