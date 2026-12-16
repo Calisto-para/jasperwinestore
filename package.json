@@ -1,17 +1,12 @@
 {
-  "name": "chika-menus",
-  "version": "1.0.0",
-  "description": "Chika Menus — Authentic Nigerian food & raw natural ingredients website",
+  "name": "jaspers-wine-store",
+  "version": "2.0.0",
+  "description": "Jasper's Wine Store - static wine shop website",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "engines": {
     "node": ">=18.0.0"
-  },
-  "dependencies": {
-    "express": "^4.19.2",
-    "nodemailer": "^6.9.13"
   }
 }
-
