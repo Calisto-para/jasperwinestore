@@ -25,3 +25,9 @@ npm-debug.log*
 
 # Local review screenshots
 screenshots/
+
+# Local deploy scratch
+deploy-site/
+deploy-manifest.json
+.site-id
+deploy-worker.js
