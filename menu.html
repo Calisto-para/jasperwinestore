@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <title>Our Menu - Chika Menus | Authentic Nigerian Food</title>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+     <meta name="description" content="Browse our full Nigerian menu - Jollof Rice, Egusi Soup, Suya, Pounded Yam and more. All prices in Naira.">
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+     <link rel="stylesheet" href="css/bootstrap.min.css">
+     <link rel="stylesheet" href="css/font-awesome.min.css">
+     <link rel="stylesheet" href="css/animate.css">
+     <link rel="stylesheet" href="css/magnific-popup.css">
+     <link rel="stylesheet" href="css/templatemo-style.css">
+     <style>
+          .page-hero {
+               background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/IMG-20260722-WA0046.jpg') center center no-repeat;
+               background-size: cover;
+               padding: 160px 0 80px 0;
+               text-align: center;
+          }
+          .page-hero h1 { color: #fff; }
+          .page-hero p { color: #d9d9d9; font-size: 16px; }
+          .menu-page { padding: 80px 0; }
+          .menu-category-title { color: #008751; border-bottom: 2px solid #008751; padding-bottom: 10px; margin: 50px 0 30px 0; }
+          .menu-card { background: #fff; border-radius: 8px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 30px; transition: 0.3s; }
+          .menu-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+          .menu-card img { width: 100%; height: 200px; object-fit: cover; }
+          .menu-card-body { padding: 20px; }
+          .menu-card-body h3 { color: #333; font-size: 18px; margin-top: 0; }
+          .menu-card-body p { color: #757575; font-size: 13px; margin-bottom: 10px; }
+          .menu-card-footer { display: flex; justify-content: center; align-items: center; padding: 12px 20px; background: #f9f9f9; border-top: 1px solid #eee; }
+          .order-btn { background: #008751; color: #fff; border: none; padding: 8px 18px; border-radius: 4px; font-size: 13px; cursor: pointer; transition: 0.3s; }
+          .order-btn:hover { background: #005c36; color: #fff; }
+          .menu-filter { text-align: center; margin-bottom: 40px; }
+          .filter-btn { background: transparent; border: 2px solid #008751; color: #008751; padding: 8px 20px; border-radius: 25px; margin: 5px; cursor: pointer; font-size: 13px; transition: 0.3s; }
+          .filter-btn.active, .filter-btn:hover { background: #008751; color: #fff; }
+     </style>
+</head>
+<body>
+
+     <!-- PRE LOADER -->
+     <section class="preloader">
+          <div class="spinner"><span class="spinner-rotate"></span></div>
+     </section>
+
+     <!-- NAVBAR -->
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+                    <a href="index.html" class="navbar-brand">Chika Menus 🇳🇬</a>
+               </div>
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="index.html">Home</a></li>
+                         <li><a href="about.html">About</a></li>
+                         <li><a href="chef.html">Chef</a></li>
+                         <li class="active"><a href="menu.html">Menu</a></li>
+                         <li><a href="gallery.html">Gallery</a></li>
+                         <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <ul class="nav navbar-nav navbar-right">
+                         <li><a href="tel:07089640691"><i class="fa fa-phone"></i> 0708 964 0691</a></li>
+                         <a href="https://wa.me/2347089640691" target="_blank" class="section-btn"><i class="fa fa-whatsapp"></i> Order on WhatsApp</a>
+                    </ul>
+               </div>
+          </div>
+     </section>
+
+     <!-- PAGE HERO -->
+     <div class="page-hero">
+          <h1>Our Nigerian Menu</h1>
+          <p>Locally made &amp; traditionally cooked</p>
+     </div>
+
+     <!-- MENU CONTENT -->
+     <section class="menu-page">
+          <div class="container">
+
+               <!-- FILTER BUTTONS -->
+               <div class="menu-filter wow fadeInUp" data-wow-delay="0.2s">
+                    <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+                    <button class="filter-btn" onclick="filterMenu('seeds', this)">Seeds</button>
+                    <button class="filter-btn" onclick="filterMenu('spices', this)">Spices &amp; Seasonings</button>
+                    <button class="filter-btn" onclick="filterMenu('leaves', this)">Leaves</button>
+                    <button class="filter-btn" onclick="filterMenu('staples', this)">Staples</button>
+               </div>
+
+               <!-- SEEDS -->
+               <h3 class="menu-category-title" data-category="seeds">🌱 Seeds</h3>
+               <div class="row">
+
+                    <div class="col-md-4 col-sm-6 menu-item seeds wow fadeInUp" data-wow-delay="0.1s">
+                         <div class="menu-card">
+                              <img src="images/okpa seeds.jpg" alt="Okpa Seeds">
+                              <div class="menu-card-body">
+                                   <h3>Okpa (Bambara Nut)</h3>
+                                   <p>Bambara nut seeds used to make the popular Enugu Okpa delicacy</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Okpa" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item seeds wow fadeInUp" data-wow-delay="0.2s">
+                         <div class="menu-card">
+                              <img src="images/melon seed (egusi).jpg" alt="Melon Seeds Egusi">
+                              <div class="menu-card-body">
+                                   <h3>Melon Seeds (Egusi)</h3>
+                                   <p>Raw egusi melon seeds — the base of Nigeria's most beloved soup</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Melon%20Seeds%20(Egusi)" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item seeds wow fadeInUp" data-wow-delay="0.3s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0007.jpg" alt="Premium Egusi Seeds">
+                              <div class="menu-card-body">
+                                   <h3>Premium Egusi (Bulk)</h3>
+                                   <p>Hand-picked premium melon seeds, freshly packed for soups &amp; stews</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Premium%20Egusi" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item seeds wow fadeInUp" data-wow-delay="0.4s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0017(1).jpg" alt="Bambara Nut Okpa Seeds">
+                              <div class="menu-card-body">
+                                   <h3>Bambara Nut (Okpa) Seeds</h3>
+                                   <p>High-quality Bambara groundnut seeds for the classic Enugu okpa</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Bambara%20Nut%20Seeds" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+               </div>
+
+               <!-- SPICES & SEASONINGS -->
+               <h3 class="menu-category-title" data-category="spices">🧂 Spices &amp; Seasonings</h3>
+               <div class="row">
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.1s">
+                         <div class="menu-card">
+                              <img src="images/ogiri igbo.jpg" alt="Ogiri Igbo">
+                              <div class="menu-card-body">
+                                   <h3>Ogiri Igbo</h3>
+                                   <p>Fermented locust bean seasoning — adds deep traditional flavour to soups</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Ogiri%20Igbo" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.2s">
+                         <div class="menu-card">
+                              <img src="images/locost bean.jpg" alt="Locust Bean">
+                              <div class="menu-card-body">
+                                   <h3>Locust Bean (Iru/Dawadawa)</h3>
+                                   <p>Fermented locust beans — a powerful natural seasoning used across Nigeria</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Locust%20Bean" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.3s">
+                         <div class="menu-card">
+                              <img src="images/palm oil.jpg" alt="Palm Oil">
+                              <div class="menu-card-body">
+                                   <h3>Palm Oil</h3>
+                                   <p>Pure red palm oil — cold-pressed and locally sourced from Nigerian farms</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Palm%20Oil" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.4s">
+                         <div class="menu-card">
+                              <img src="images/honey.jpg" alt="Honey">
+                              <div class="menu-card-body">
+                                   <h3>Honey</h3>
+                                   <p>Pure natural honey — locally sourced and unprocessed</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Honey" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.5s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0011.jpg" alt="Locust Bean Iru">
+                              <div class="menu-card-body">
+                                   <h3>Locust Bean (Iru)</h3>
+                                   <p>Fermented locust beans — authentic natural seasoning for soups</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Locust%20Bean%20Iru" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.6s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0021.jpg" alt="Ogiri Igbo Seasoning">
+                              <div class="menu-card-body">
+                                   <h3>Ogiri Igbo (Fermented)</h3>
+                                   <p>Traditional fermented seed seasoning for rich, authentic flavour</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Ogiri%20Igbo" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.7s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0024(1).jpg" alt="Yaji Suya Spice">
+                              <div class="menu-card-body">
+                                   <h3>Yaji (Suya Spice)</h3>
+                                   <p>Authentic Northern Nigerian groundnut &amp; pepper suya spice blend</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Yaji%20Suya%20Spice" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item spices wow fadeInUp" data-wow-delay="0.8s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0053.jpg" alt="Ground Spices">
+                              <div class="menu-card-body">
+                                   <h3>Ground Spices Pack</h3>
+                                   <p>Locally ground pepper, ginger, garlic &amp; spice blends for every dish</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Ground%20Spices" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+               </div>
+
+               <!-- LEAVES & VEGETABLES -->
+               <h3 class="menu-category-title" data-category="leaves">🍃 Leaves &amp; Vegetables</h3>
+               <div class="row">
+
+                    <div class="col-md-4 col-sm-6 menu-item leaves wow fadeInUp" data-wow-delay="0.1s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0030(1).jpg" alt="Bitter Leaf Uziza">
+                              <div class="menu-card-body">
+                                   <h3>Bitter Leaf &amp; Uziza</h3>
+                                   <p>Traditional soup leaves — bitter leaf, uziza &amp; scent leaf</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Bitter%20Leaf%20Uziza" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item leaves wow fadeInUp" data-wow-delay="0.2s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0047.jpg" alt="Ugu Leaf">
+                              <div class="menu-card-body">
+                                   <h3>Ugu (Pumpkin) Leaves</h3>
+                                   <p>Fresh pumpkin leaves — rich in iron, perfect for soups &amp; salads</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Ugu%20Leaves" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item leaves wow fadeInUp" data-wow-delay="0.3s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260731-WA0152.jpg" alt="Fresh Vegetables">
+                              <div class="menu-card-body">
+                                   <h3>Fresh Vegetable Basket</h3>
+                                   <p>Daily-harvested Nigerian greens — ugu, waterleaf, spinach &amp; more</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Fresh%20Vegetables" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+               </div>
+
+               <!-- STAPLES -->
+               <h3 class="menu-category-title" data-category="staples">🌾 Staples</h3>
+               <div class="row">
+
+                    <div class="col-md-4 col-sm-6 menu-item staples wow fadeInUp" data-wow-delay="0.1s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0028.jpg" alt="Yam Tubers">
+                              <div class="menu-card-body">
+                                   <h3>Fresh Yam Tubers</h3>
+                                   <p>Premium Nigerian yam — perfect for pounded yam, porridge &amp; frying</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Fresh%20Yam" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item staples wow fadeInUp" data-wow-delay="0.2s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0056.jpg" alt="Cassava Tubers">
+                              <div class="menu-card-body">
+                                   <h3>Cassava / Garri Staple</h3>
+                                   <p>Farm-fresh cassava tubers &amp; processed garri for eba &amp; fufu</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Garri" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item staples wow fadeInUp" data-wow-delay="0.3s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260722-WA0044.jpg" alt="Fresh Peppers">
+                              <div class="menu-card-body">
+                                   <h3>Pepper &amp; Tomato Pack</h3>
+                                   <p>Fresh ata rodo, tatase &amp; tomatoes — the base of every Nigerian stew</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Pepper%20and%20Tomato" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6 menu-item staples wow fadeInUp" data-wow-delay="0.4s">
+                         <div class="menu-card">
+                              <img src="images/IMG-20260731-WA0157.jpg" alt="Fresh Farm Produce">
+                              <div class="menu-card-body">
+                                   <h3>Farm Fresh Produce</h3>
+                                   <p>Assorted farm produce — eggs, tubers &amp; vegetables from local farms</p>
+                              </div>
+                              <div class="menu-card-footer">
+                                   <a href="https://wa.me/2347089640691?text=Hello%20Chika%20Menus!%20I%20want%20to%20order%20Farm%20Fresh%20Produce" target="_blank" class="order-btn"><i class="fa fa-whatsapp"></i> Order Now</a>
+                              </div>
+                         </div>
+                    </div>
+
+               </div>
+
+               <!-- GALLERY TEASER -->
+               <div class="row" style="margin-top:60px;">
+                    <div class="col-md-12" style="text-align:center;">
+                         <h2 style="color:#008751;">See Our Fresh Ingredients</h2>
+                         <p style="max-width:600px; margin:0 auto 30px auto; color:#757575;">Browse photos of our raw natural Nigerian food ingredients — straight from the farm to your table.</p>
+                         <a href="gallery.html" class="section-btn btn btn-default" style="font-size:15px; padding:12px 35px;">View Full Gallery</a>
+                    </div>
+               </div>
+
+          </div>
+     </section>
+
+     <!-- FOOTER -->
+     <footer id="footer">
+          <div class="container">
+               <div class="row">
+                    <div class="col-md-4 col-sm-8">
+                         <div class="footer-info">
+                              <h2>Find us</h2>
+                              <p>14 Balogun Street,<br> Victoria Island, Lagos<br>Nigeria 101001</p>
+                         </div>
+                    </div>
+                    <div class="col-md-4 col-sm-8">
+                         <div class="footer-info">
+                              <h2>Contact</h2>
+                              <p><a href="tel:+2347089640691">0708 964 0691</a></p>
+                              <p><a href="mailto:hello@chikamenus.ng">hello@chikamenus.ng</a></p>
+                         </div>
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                         <ul class="social-icon">
+                              <li><a href="https://instagram.com/chikamabel83" target="_blank" class="fa fa-instagram"></a></li>
+                              <li><a href="https://wa.me/2347089640691" target="_blank" class="fa fa-whatsapp"></a></li>
+                         </ul>
+                         <p style="margin-top:15px;">Copyright &copy; 2024 Chika Menus Nigeria<br>🇳🇬 Made in Nigeria</p>
+                    </div>
+               </div>
+          </div>
+     </footer>
+
+     <!-- FLOATING WHATSAPP -->
+     <a href="https://wa.me/2347089640691" target="_blank" style="position:fixed;bottom:30px;right:30px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:9999;" title="Order on WhatsApp"><i class="fa fa-whatsapp"></i></a>
+
+     <script src="js/jquery.js"></script>
+     <script src="js/bootstrap.min.js"></script>
+     <script src="js/wow.min.js"></script>
+     <script src="js/jquery.magnific-popup.min.js"></script>
+     <script src="js/custom.js"></script>
+     <script>
+          function filterMenu(category, btn) {
+               document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+               btn.classList.add('active');
+               if (category === 'all') {
+                    document.querySelectorAll('.menu-item').forEach(el => el.style.display = 'block');
+                    document.querySelectorAll('.menu-category-title').forEach(el => el.style.display = 'block');
+               } else {
+                    document.querySelectorAll('.menu-item').forEach(el => {
+                         el.style.display = el.classList.contains(category) ? 'block' : 'none';
+                    });
+                    document.querySelectorAll('.menu-category-title').forEach(el => {
+                         el.style.display = el.dataset.category === category ? 'block' : 'none';
+                    });
+               }
+          }
+     </script>
+</body>
+</html>
