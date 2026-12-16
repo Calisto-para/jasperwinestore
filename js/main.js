@@ -36,7 +36,7 @@
     return (
       "Hello " + BUSINESS.name + ", I want to order: " +
       product.name + " (" + product.size + ") - " + formatNaira(product.price) +
-      ". Please confirm availability."
+      ". Please confirm availability and price."
     );
   }
 
@@ -73,27 +73,53 @@
     });
   }
 
+  /* ---------- Counts for category tiles ---------- */
+  function fillCategoryCounts() {
+    document.querySelectorAll("[data-cat-count]").forEach(function (el) {
+      var cat = el.getAttribute("data-cat-count");
+      var n = PRODUCTS.filter(function (p) { return p.category === cat; }).length;
+      el.textContent = n + (n === 1 ? " item" : " items");
+    });
+  }
+
   /* ---------- Product card ---------- */
-  function productCard(p) {
-    var waHref = waLink(orderMessage(p));
-    var altText = p.name + " wine bottle, " + p.size;
-    return (
-      '<article class="product-card" data-category="' + escapeHtml(p.category) + '">' +
+  function productMedia(p) {
+    if (p.image) {
+      return (
         '<div class="product-media">' +
           (p.badge ? '<span class="badge">' + escapeHtml(p.badge) + "</span>" : "") +
-          '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(altText) + '" loading="lazy" width="640" height="640">' +
-        "</div>" +
+          '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.alt || p.name) + '" loading="lazy" width="480" height="853">' +
+        "</div>"
+      );
+    }
+    var brand = String(p.name).split(" ")[0];
+    return (
+      '<div class="product-media label-media" data-cat="' + escapeHtml(p.category) + '" aria-hidden="true">' +
+        (p.badge ? '<span class="badge">' + escapeHtml(p.badge) + "</span>" : "") +
+        '<span class="lm-word">' + escapeHtml(brand) + "</span>" +
+        '<span class="lm-cat">' + escapeHtml(categoryName(p.category)) + "</span>" +
+        '<span class="lm-note">Available in store</span>' +
+      "</div>"
+    );
+  }
+
+  function productCard(p) {
+    var waHref = waLink(orderMessage(p));
+    return (
+      '<article class="product-card reveal" data-category="' + escapeHtml(p.category) + '">' +
+        productMedia(p) +
         '<div class="product-body">' +
           '<div class="product-cat">' + escapeHtml(categoryName(p.category)) + "</div>" +
           "<h3>" + escapeHtml(p.name) + "</h3>" +
           '<p class="product-desc">' + escapeHtml(p.description) + "</p>" +
           '<div class="product-meta">' +
             '<span class="product-size">' + escapeHtml(p.size) + "</span>" +
-            '<span class="product-price">' + escapeHtml(formatNaira(p.price)) + "</span>" +
+            '<span class="product-price" title="Placeholder price">' + escapeHtml(formatNaira(p.price)) + "</span>" +
           "</div>" +
           '<a class="btn btn-wa btn-block" href="' + waHref + '" target="_blank" rel="noopener" ' +
-            'aria-label="Order ' + escapeHtml(p.name) + " on WhatsApp\">" +
+            'aria-label="Order ' + escapeHtml(p.name) + ", " + escapeHtml(p.size) + ' on WhatsApp">' +
             WA_ICON + " Order on WhatsApp</a>" +
+          '<p class="card-note">We confirm price and stock on WhatsApp</p>' +
         "</div>" +
       "</article>"
     );
@@ -104,12 +130,12 @@
     var grid = document.getElementById("featuredGrid");
     if (!grid) return;
     var picks = PRODUCTS.filter(function (p) { return p.badge; });
-    // Add more products until we have 4, so the home row is always full.
     for (var i = 0; i < PRODUCTS.length && picks.length < 4; i++) {
       if (picks.indexOf(PRODUCTS[i]) === -1) picks.push(PRODUCTS[i]);
     }
     picks = picks.slice(0, 4);
     grid.innerHTML = picks.map(productCard).join("");
+    observeReveals(grid);
   }
 
   /* ---------- Wines page: grid + filters ---------- */
@@ -130,7 +156,7 @@
       }).join("");
 
       if (countEl) {
-        countEl.textContent = shown + (shown === 1 ? " wine" : " wines");
+        countEl.textContent = shown + (shown === 1 ? " product" : " products");
       }
       buttons.forEach(function (b) {
         var on = b.getAttribute("data-filter") === cat;
@@ -139,8 +165,9 @@
       });
 
       if (shown === 0) {
-        grid.innerHTML = '<p class="empty-note">No wines in this category yet. Please check back soon or ask us on WhatsApp.</p>';
+        grid.innerHTML = '<p class="empty-note">No products in this category yet. Please check back soon or ask us on WhatsApp.</p>';
       }
+      observeReveals(grid);
     }
 
     buttons.forEach(function (b) {
@@ -154,6 +181,27 @@
     var wanted = params.get("category");
     var valid = CATEGORIES.some(function (c) { return c.id === wanted; });
     setFilter(valid ? wanted : "all");
+  }
+
+  /* ---------- Scroll reveal (tasteful, light) ---------- */
+  var revealObserver = null;
+  function observeReveals(root) {
+    var els = (root || document).querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -40px 0px", threshold: 0.06 });
+    }
+    els.forEach(function (el) { revealObserver.observe(el); });
   }
 
   /* ---------- Mobile nav ---------- */
@@ -185,8 +233,10 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     applyBusinessInfo();
+    fillCategoryCounts();
     setupNav();
     renderFeatured();
     renderWinesPage();
+    observeReveals(document);
   });
 })();

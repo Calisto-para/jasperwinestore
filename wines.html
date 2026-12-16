@@ -3,25 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Wines | Jasper's Wine Store</title>
-  <meta name="description" content="Shop red, white, rosé, sparkling and Champagne wines at Jasper's Wine Store, Aku Road Market. Order any bottle on WhatsApp: 09134918227.">
-  <meta name="theme-color" content="#2a0913">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <title>Wines &amp; Drinks | Jasper's Wine Store</title>
+  <meta name="description" content="Shop red, white, rosé, sparkling and Champagne wines, soft drinks and malt at Jasper's Wine Store, Aku Road Market. Order on WhatsApp: 09134918227.">
+  <meta name="theme-color" content="#260810">
+  <link rel="icon" type="image/jpeg" href="images/IMG-20261216-WA0126.jpg">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jasper's Wine Store">
-  <meta property="og:title" content="Our Wines | Jasper's Wine Store">
-  <meta property="og:description" content="Red, white, rosé and sparkling wines. Order on WhatsApp: 09134918227.">
-  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:title" content="Wines &amp; Drinks | Jasper's Wine Store">
+  <meta property="og:description" content="Red, white, rosé, Champagne, soft drinks and malt. Order on WhatsApp: 09134918227.">
+  <meta property="og:image" content="images/IMG-20261216-WA0126.jpg">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-loc">Aku Road Market &middot; Kim Zee Pharmacy plaza</span>
+      <a data-wa-link="" href="#">WhatsApp orders: <span data-business="whatsappDisplay">09134918227</span></a>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Jasper's Wine Store home">
-        <img class="brand-mark" src="images/favicon.svg" alt="" width="36" height="36">
+        <img class="brand-mark" src="images/IMG-20261216-WA0126.jpg" alt="" width="40" height="40">
         <span>Jasper's Wine Store<small>Wine &amp; Good Times</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
@@ -30,7 +37,7 @@
       <nav class="site-nav" id="siteNav" aria-label="Main menu">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="wines.html" aria-current="page">Wines</a></li>
+          <li><a href="wines.html" aria-current="page">Wines &amp; Drinks</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -43,43 +50,54 @@
   </header>
 
   <main id="main">
-    <section class="page-banner">
+    <section class="page-banner shop-photo">
       <div class="container">
         <span class="eyebrow">Shop</span>
-        <h1>Our wines</h1>
-        <p>Red, white, rosé and sparkling. Every bottle is 750 ml and priced in naira. Tap "Order on WhatsApp" to buy.</p>
+        <h1>Wines &amp; drinks</h1>
+        <p>Red, white, rosé, Champagne, sparkling, soft drinks and malt. Tap "Order on WhatsApp" on any item to buy.</p>
       </div>
     </section>
 
     <section class="section section-cream" aria-labelledby="wines-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="wines-title" class="visually-hidden">Wine list</h2>
-          <p aria-live="polite"><span id="resultCount">12 wines</span> &middot; Prices may change. We confirm the price when you order.</p>
+          <h2 id="wines-title" class="visually-hidden">Full product list</h2>
+          <p aria-live="polite"><span id="resultCount">All products</span> &middot; Choose a category below.</p>
         </div>
 
-        <div class="filters" role="group" aria-label="Filter wines by type">
+        <div class="notice" role="note">
+          <div><strong>Prices are placeholders for now.</strong> Message us on WhatsApp to confirm the current price and stock before you pay.</div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter products by type">
           <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" type="button" data-filter="red" aria-pressed="false">Red</button>
-          <button class="filter-btn" type="button" data-filter="white" aria-pressed="false">White</button>
+          <button class="filter-btn" type="button" data-filter="red" aria-pressed="false">Red Wine</button>
+          <button class="filter-btn" type="button" data-filter="white" aria-pressed="false">White Wine</button>
           <button class="filter-btn" type="button" data-filter="rose" aria-pressed="false">Ros&eacute;</button>
           <button class="filter-btn" type="button" data-filter="sparkling" aria-pressed="false">Sparkling &amp; Champagne</button>
+          <button class="filter-btn" type="button" data-filter="soft" aria-pressed="false">Soft Drinks &amp; Malt</button>
         </div>
 
         <div class="product-grid" id="productGrid"></div>
 
+        <div class="trust-row" aria-label="Ordering details">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg> Real shop at Aku Road Market</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg> Price and stock confirmed on WhatsApp</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg> Pick up at Aku Road Market</span>
+        </div>
+
         <noscript>
-          <p class="empty-note">Please turn on JavaScript to see the wine list, or message us on WhatsApp at 09134918227 for today's prices and stock.</p>
+          <p class="empty-note">Please turn on JavaScript to see the product list, or message us on WhatsApp at 09134918227 for prices and stock.</p>
         </noscript>
       </div>
     </section>
 
     <section class="section section-burgundy cta-band" aria-labelledby="help-title">
       <div class="container">
-        <h2 id="help-title">Not sure which wine to pick?</h2>
-        <p>Tell us what you are eating or celebrating. We will suggest a bottle that fits your taste and budget.</p>
+        <h2 id="help-title">Not sure which bottle to pick?</h2>
+        <p>Tell us what you are eating or celebrating. We will suggest a wine or drink that fits your taste and budget.</p>
         <div class="cta-actions">
-          <a class="btn btn-gold" data-wa-link="Hello Jasper's Wine Store, I need help choosing a wine." href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a class="btn btn-gold" data-wa-link="Hello Jasper's Wine Store, I need help choosing a wine or drink." href="#">Ask on WhatsApp</a>
         </div>
       </div>
     </section>
@@ -90,10 +108,11 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="images/favicon.svg" alt="" width="34" height="34">
+            <img src="images/IMG-20261216-WA0126.jpg" alt="" width="42" height="42">
             <span data-business="name">Jasper's Wine Store</span>
           </div>
-          <p>Reds, whites, rosés and sparkling wines from our shop at Aku Road Market.</p>
+          <p>Reds, whites, rosés, Champagne, soft drinks and malt from our shop at Aku Road Market.</p>
+          <div class="footer-tags"><span>Red</span><span>White</span><span>Rosé</span><span>Sparkling</span><span>Soft Drinks &amp; Malt</span></div>
         </div>
         <div>
           <h3>Visit us</h3>
@@ -115,11 +134,11 @@
   </footer>
 
   <a class="wa-float" data-wa-link="" href="#" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.12-.22-.17-.47-.29Z"/></svg>
     <span>Order on WhatsApp</span>
   </a>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
