@@ -223,11 +223,11 @@
     els.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  /* ---------- Hide the floating WhatsApp bubble while product cards are on screen ---------- */
+  /* ---------- Hide the floating WhatsApp bubble while product or shelf cards are on screen ---------- */
   var visibleCards = [];
   var cardObserver = null;
   function observeCards(root) {
-    var cards = (root || document).querySelectorAll(".product-card");
+    var cards = (root || document).querySelectorAll(".product-card, .shelf-card");
     if (!("IntersectionObserver" in window)) return;
     if (!cardObserver) {
       cardObserver = new IntersectionObserver(function (entries) {
@@ -282,5 +282,6 @@
     renderFeatured();
     renderWinesPage();
     observeReveals(document);
+    observeCards(document);
   });
 })();

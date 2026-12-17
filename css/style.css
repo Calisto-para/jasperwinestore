@@ -839,7 +839,9 @@ body.cards-in-view .wa-float {
   align-items: center;
 }
 .split-img {
+  display: block;
   width: 100%;
+  height: auto;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   aspect-ratio: 4 / 5;
@@ -891,7 +893,9 @@ body.cards-in-view .wa-float {
   position: relative;
 }
 .shelf-card img {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   transition: transform 0.5s ease;
