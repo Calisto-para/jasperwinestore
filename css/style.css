@@ -504,34 +504,30 @@ button:focus-visible {
   .cat-card h3 { font-size: 23px; }
 }
 
-/* ---------- Product cards ---------- */
+/* ---------- Product cards (compact, equal height) ---------- */
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  align-items: stretch;
 }
-@media (min-width: 560px) {
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
 }
-@media (min-width: 980px) {
-  .product-grid { grid-template-columns: repeat(3, 1fr); gap: 26px; }
-}
-.product-grid.cols-4 { grid-template-columns: 1fr; }
-@media (min-width: 560px) {
-  .product-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 1020px) {
-  .product-grid.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+@media (min-width: 1060px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
 }
 
 .product-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   background: var(--white);
-  border-radius: var(--radius);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 6px 22px rgba(42, 9, 19, 0.09);
+  box-shadow: 0 6px 20px rgba(42, 9, 19, 0.09);
   border: 1px solid rgba(85, 21, 42, 0.07);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
@@ -541,88 +537,60 @@ button:focus-visible {
 }
 .product-media {
   position: relative;
-  background: var(--cream-dark);
+  background: #1a0a0f;
   aspect-ratio: 4 / 5;
+  width: 100%;
   overflow: hidden;
+  flex: none;
 }
 .product-media img {
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center;
   transition: transform 0.5s ease;
 }
 .product-card:hover .product-media img { transform: scale(1.05); }
 
-/* Typographic panel for products with no bottle photo yet */
+/* Fallback panel, used only if a product has no photo in js/data.js */
 .label-media {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 22px;
+  padding: 14px;
   color: var(--cream);
-  isolation: isolate;
-}
-.label-media[data-cat="red"] { background: radial-gradient(circle at 50% 32%, #7a2038 0%, #3a0c1a 72%); }
-.label-media[data-cat="white"] { background: radial-gradient(circle at 50% 32%, #275843 0%, #0f251d 74%); }
-.label-media[data-cat="rose"] { background: radial-gradient(circle at 50% 32%, #a45a66 0%, #57222f 74%); }
-.label-media[data-cat="sparkling"] { background: radial-gradient(circle at 50% 32%, #55431f 0%, #1c1609 74%); }
-.label-media[data-cat="soft"] { background: radial-gradient(circle at 50% 32%, #7d2c1e 0%, #3a0f0a 74%); }
-.label-media::before {
-  content: "";
-  position: absolute;
-  inset: 16px;
-  border: 1px solid rgba(217, 180, 110, 0.5);
-  border-radius: 10px;
-  pointer-events: none;
-}
-.label-media::after {
-  content: "";
-  position: absolute;
-  width: 130px; height: 130px;
-  border-radius: 50%;
-  border: 1px solid rgba(217, 180, 110, 0.28);
-  top: 50%; left: 50%;
-  transform: translate(-50%, -54%);
-  z-index: -1;
+  background: radial-gradient(circle at 50% 32%, #7a2038 0%, #3a0c1a 72%);
 }
 .lm-word {
   font-family: var(--serif);
-  font-size: 38px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.1;
   color: var(--gold-light);
-  margin-bottom: 8px;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 .lm-cat {
-  font-size: 11px;
+  margin-top: 6px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
   color: var(--cream);
-}
-.lm-note {
-  margin-top: 14px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(250, 244, 232, 0.72);
 }
 
 .badge {
   position: absolute;
-  top: 12px; left: 12px;
+  top: 8px; left: 8px;
   z-index: 2;
   background: var(--gold);
   color: var(--burgundy-deep);
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  padding: 5px 10px;
+  padding: 4px 8px;
   border-radius: 999px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
@@ -630,58 +598,176 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 18px 18px 18px;
+  padding: 11px 11px 12px;
 }
 .product-cat {
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .product-body h3 {
-  font-size: 20px;
-  margin-bottom: 6px;
+  font-size: 15.5px;
+  line-height: 1.22;
+  margin-bottom: 5px;
   color: var(--burgundy-dark);
 }
 .product-desc {
-  font-size: 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--muted);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   flex: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  min-height: calc(1.45em * 4);
 }
 .product-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--cream-dark);
+}
+.product-size {
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--cream);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.enquire {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--burgundy);
+}
+.product-card .btn {
+  padding: 10px 8px;
+  font-size: 12.5px;
+  gap: 6px;
+}
+.product-card .btn .icon-wa { width: 15px; height: 15px; }
+.card-note {
+  margin: 7px 0 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  .product-body { padding: 15px 15px 16px; }
+  .product-cat { font-size: 10.5px; letter-spacing: 1.5px; margin-bottom: 5px; }
+  .product-body h3 { font-size: 18.5px; margin-bottom: 6px; }
+  .product-desc { font-size: 13.5px; margin-bottom: 12px; }
+  .product-size { font-size: 12.5px; padding: 4px 10px; }
+  .enquire { font-size: 16px; }
+  .product-meta { gap: 7px; margin-bottom: 12px; padding-top: 11px; }
+  .product-card .btn { padding: 12px 12px; font-size: 14px; }
+  .card-note { font-size: 11.5px; margin-top: 8px; }
+  .badge { top: 10px; left: 10px; font-size: 10px; padding: 5px 9px; }
+}
+
+/* ---------- Ask-us panel ---------- */
+.ask-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 26px 22px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #55152a 0%, #2a0913 100%);
+  border: 1px solid rgba(217, 180, 110, 0.45);
+  box-shadow: var(--shadow);
+  color: var(--cream);
+}
+.ask-panel h2, .ask-panel h3 { color: var(--cream); font-size: 26px; margin-bottom: 6px; }
+.ask-panel p { color: #eadcc6; margin: 0; font-size: 14.5px; }
+.ask-panel .btn { justify-self: start; }
+@media (min-width: 820px) {
+  .ask-panel { grid-template-columns: 1.3fr auto; gap: 32px; padding: 34px 36px; }
+  .ask-panel h2, .ask-panel h3 { font-size: 32px; }
+  .ask-panel .btn { justify-self: end; }
+}
+
+/* ---------- Compact all-drinks list ---------- */
+.drinks-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 760px) {
+  .drinks-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+@media (min-width: 1080px) {
+  .drinks-list { grid-template-columns: repeat(3, 1fr); }
+}
+.drink-group {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 18px 20px 12px;
+  box-shadow: 0 6px 20px rgba(42, 9, 19, 0.07);
+  border-top: 3px solid var(--gold);
+}
+.drink-group h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.drink-count {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--cream);
+  color: var(--burgundy);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.drink-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.drink-items li {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--cream-dark);
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--cream-dark);
+  font-size: 14px;
+  color: var(--ink);
 }
-.product-size {
-  font-size: 13px;
-  color: var(--muted);
-  background: var(--cream);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.product-price {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--burgundy);
-  white-space: nowrap;
-}
-.card-note {
-  margin: 9px 0 0;
+.drink-items li:last-child { border-bottom: 0; }
+.drink-items em {
+  font-style: normal;
   font-size: 12px;
-  line-height: 1.4;
   color: var(--muted);
-  text-align: center;
+  white-space: nowrap;
+  flex: none;
+}
+
+/* Floating WhatsApp bubble steps aside while product cards are on screen */
+.wa-float { transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease, visibility 0.2s ease; }
+body.cards-in-view .wa-float {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
 }
 
 /* ---------- Trust row + notice ---------- */
